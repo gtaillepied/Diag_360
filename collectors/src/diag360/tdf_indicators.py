@@ -48,7 +48,6 @@ from logging import getLogger
 
 import pandas as pd
 from diag360.paths import PROCESSED_DIR, RAW_DIR, ensure_dirs
-from diag360.utils.checks import check_missing_epci
 from diag360.utils.epcis import get_list_siren
 from diag360.utils.files import save_output
 from diag360.utils.logger import configure_logging
@@ -198,7 +197,7 @@ def scrape_all_epcis(sirens: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
                     }
                 )
             statuses.append({"siren": siren, "data": "OK"})
-        except Exception as e:
+        except (urllib.error.URLError, json.JSONDecodeError) as e:
             logger.error("Échec API pour %s : %s", siren, e)
             statuses.append({"siren": siren, "data": "ERROR"})
             for entry in ENTRIES:

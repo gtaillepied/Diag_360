@@ -94,7 +94,12 @@ def load_indicator_files(processed_dir: Path) -> pd.DataFrame:
 
         try:
             df = pd.read_csv(csv_path, dtype={"id_epci": str})
-        except Exception as e:
+        except (
+            OSError,
+            pd.errors.ParserError,
+            pd.errors.EmptyDataError,
+            UnicodeDecodeError,
+        ) as e:
             logger.error("IGNORÉ (lecture impossible) : %s — %s", csv_path.name, e)
             continue
 

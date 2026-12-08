@@ -197,7 +197,7 @@ def scrape_all_epcis(sirens: list[str]) -> tuple[pd.DataFrame, pd.DataFrame]:
                     }
                 )
             statuses.append({"siren": siren, "data": "OK"})
-        except Exception as e:
+        except (urllib.error.URLError, json.JSONDecodeError) as e:
             logger.error("Échec API pour %s : %s", siren, e)
             statuses.append({"siren": siren, "data": "ERROR"})
             for entry in ENTRIES:

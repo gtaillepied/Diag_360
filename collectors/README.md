@@ -32,6 +32,7 @@ uv run diag360-cartosante               # indicateurs APL Cartosanté (i064, i06
 uv run diag360-solar                    # puissance solaire installée par habitant (i176)
 uv run diag360-solar --commune          # calcul à la maille communale
 uv run diag360-tdf                      # indicateurs Territoires du Futur (i034, i043, i044, i049, i054, i085, i108, i110)
+uv run diag360-odt                      # indicateurs Observatoire des Territoires
 
 uv run diag360-run-all                  # tous les indicateurs + fusion
 uv run diag360-run-all i171 i064        # sélection (routée vers le bon module)
@@ -98,6 +99,7 @@ src/diag360/
 ├─ cartosante_indicators.py    # config Cartosanté + CLI
 ├─ solar_indicators.py         # puissance solaire installée + CLI
 ├─ tdf_indicators.py           # config Territoires du Futur + CLI
+├─ odt_indicators.py           # config Observatoire des Territoires + CLI
 ├─ merge_indicators.py         # fusion + CLI
 ├─ run_all.py                  # orchestration + fusion
 └─ utils/

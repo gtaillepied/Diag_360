@@ -249,17 +249,11 @@ def calculer(lieux, epci, inclure_tous_etats=False):
         "motif_non_rattachement",
     ] = "code_insee_absent"
 
+    # Le référentiel epci_membres.csv définit le périmètre territorial
+    # de Diag360. Toute commune renseignée mais absente du référentiel
+    # est considérée comme hors périmètre.
     detail.loc[
         detail["code_insee_commune"].ne("") & detail["id_epci"].isna(),
-        "motif_non_rattachement",
-    ] = "commune_hors_referentiel"
-
-    # Territoires explicitement hors du périmètre EPCI de Diag360
-    codes_hors_perimetre = {"97801", "98818"}
-
-    detail.loc[
-        detail["code_insee_commune"].isin(codes_hors_perimetre)
-        & detail["id_epci"].isna(),
         "motif_non_rattachement",
     ] = "hors_perimetre"
 

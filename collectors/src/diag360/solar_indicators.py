@@ -155,14 +155,10 @@ def prepare_solar_data(
         "date_mesure",
         "geocode_commune",
         "type_installation",
-        "vecteur",
     ]
 
     if df_latest.empty or df_latest[key_columns + ["valeur"]].isna().any().any():
         raise ValueError("Empty or incomplete solar snapshot")
-
-    if not df_latest["vecteur"].eq("Solaire").all():
-        raise ValueError("Unexpected energy vector")
 
     if df_latest.duplicated(key_columns).any() or (df_latest["valeur"] < 0).any():
         raise ValueError("Duplicated or negative solar observations")

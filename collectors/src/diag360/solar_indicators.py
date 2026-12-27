@@ -291,9 +291,9 @@ def harmonize_municipal_codes(
         reference_communes,
     )
 
-    # Retain the additive mapping scenario validated against ODRÉ EPCI data.
-    # Seven EPCI had residual differences (up to 0.25 MW); exact additivity
-    # was not independently established for each historical code.
+    # Aggregate historical municipal codes into their current municipalities.
+    # Differences with directly published EPCI data may arise from changes
+    # in municipal boundaries and intercommunal memberships.
     df["code_insee"] = df["code_insee"].replace(municipality_mapping)
 
     df = df.groupby("code_insee", as_index=False).agg(
